@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهدة الإعلانات</title>
+    <script src='https://libtl.com' data-zone='12576575' data-sdk='show_12576575'></script>
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1c1c1e;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .card {
+            background-color: #2c2c2e;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: auto;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        button:active {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>شاهد الإعلان واربح</h2>
+        <p>اضغط على الزر بالأسفل لمشاهدة الإعلان وإضافة الرصيد لحسابك</p>
+        <p>إعلاناتك اليوم: <strong id="adsCount">0</strong></p>
+        <button onclick="watchAd()">📺 مشاهدة إعلان الآن</button>
+    </div>
+
+    <script>
+        let count = 0;
+
+        function watchAd() {
+            show_12576575().then(() => {
+                count++;
+                document.getElementById('adsCount').innerText = count;
+                alert('تمت مشاهدة الإعلان بنجاح! تم احتساب النقطة.');
+            }).catch((error) => {
+                alert('تعذر تحميل الإعلان حالياً، حاول مرة أخرى بعد قليل.');
+            });
+        }
+    </script>
+
+</body>
+</html>
